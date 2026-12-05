@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Laptop Records{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#3b6cff">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+</head>
+<body>
+  {% block nav %}
+  <header class="topbar">
+    <a class="brand" href="/">💻 Laptop Records</a>
+    <nav>
+      <a href="/">Laptops</a>
+      <a href="/add">+ Add</a>
+      <a href="/logout">Log out</a>
+      <button id="themeBtn" type="button" title="Change theme">🌙</button>
+    </nav>
+  </header>
+  {% endblock %}
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

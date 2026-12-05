@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Add laptop{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card narrow">
+  <h2>Add laptop (bought)</h2>
+  <label>Laptop model *</label>
+  <input name="model" required>
+  <label>Bought from (name) *</label>
+  <input name="seller_name" required>
+  <label>Phone (optional)</label>
+  <input name="seller_phone" inputmode="tel">
+  <label>Buy date *</label>
+  <input type="date" name="buy_date" required>
+  <label>Notes</label>
+  <textarea name="notes" rows="3"></textarea>
+  <label>Documents (ID, bill)</label>
+  <input type="file" name="documents" multiple accept="image/*,.pdf">
+  <div class="actions">
+    <button class="btn" type="submit">Save</button>
+    <a class="btn ghost" href="/">Cancel</a>
+  </div>
+</form>
+{% endblock %}

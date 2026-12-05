@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sell laptop{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card narrow">
+  <h2>Sell: {{ laptop.model }}</h2>
+  <p class="muted">Bought from {{ laptop.seller_name }} on {{ laptop.buy_date }}</p>
+  <label>Sold to (name) *</label>
+  <input name="buyer_name" required>
+  <label>Phone (optional)</label>
+  <input name="buyer_phone" inputmode="tel">
+  <label>Sell date *</label>
+  <input type="date" name="sell_date" required>
+  <label>Documents (ID, bill)</label>
+  <input type="file" name="documents" multiple accept="image/*,.pdf">
+  <div class="actions">
+    <button class="btn" type="submit">Save</button>
+    <a class="btn ghost" href="/">Cancel</a>
+  </div>
+</form>
+{% endblock %}

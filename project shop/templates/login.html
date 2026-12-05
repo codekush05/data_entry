@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block nav %}
+  <header class="topbar">
+    <span class="brand">💻 Laptop Records</span>
+    <nav><button id="themeBtn" type="button" title="Change theme">🌙</button></nav>
+  </header>
+{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <form method="post" class="card narrow" style="width:100%">
+    <h2>Welcome back 👋</h2>
+    <p class="muted">Log in to see your laptop records.</p>
+    <label>Password</label>
+    <input type="password" name="password" autofocus required>
+    {% if error %}<p class="err">{{ error }}</p>{% endif %}
+    <div class="actions"><button class="btn" type="submit">Log in</button></div>
+  </form>
+</div>
+{% endblock %}

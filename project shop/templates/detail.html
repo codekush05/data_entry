@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ laptop.model }}{% endblock %}
+{% block content %}
+<a href="/">&larr; Back to list</a>
+<h2 style="margin-top:10px">{{ laptop.model }}
+  {% if laptop.buyer_name %}<span class="badge sold">Sold</span>
+  {% else %}<span class="badge stock">In stock</span>{% endif %}
+</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>Bought from</h3>
+    <p class="row-info"><b>Name</b> {{ laptop.seller_name }}</p>
+    <p class="row-info"><b>Phone</b> {{ laptop.seller_phone or "-" }}</p>
+    <p class="row-info"><b>Date</b> {{ laptop.buy_date }}</p>
+    <div class="photos">
+      {% for f in files if f.type == "seller document" %}
+        {% if f.filename.endswith(".pdf") %}
+          <a class="btn ghost" href="/uploads/{{ f.filename }}" target="_blank">📄 PDF</a>
+        {% else %}
+          <a href="/uploads/{{ f.filename }}" target="_blank"><img src="/uploads/{{ f.filename }}"></a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Sold to</h3>
+    {% if laptop.buyer_name %}
+      <p class="row-info"><b>Name</b> {{ laptop.buyer_name }}</p>
+      <p class="row-info"><b>Phone</b> {{ laptop.buyer_phone or "-" }}</p>
+      <p class="row-info"><b>Date</b> {{ laptop.sell_date }}</p>
+      <div class="photos">
+        {% for f in files if f.type == "buyer document" %}
+          {% if f.filename.endswith(".pdf") %}
+            <a class="btn ghost" href="/uploads/{{ f.filename }}" target="_blank">📄 PDF</a>
+          {% else %}
+            <a href="/uploads/{{ f.filename }}" target="_blank"><img src="/uploads/{{ f.filename }}"></a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Not sold yet.</p>
+      <a class="btn" href="/sell/{{ laptop.id }}">Sell this laptop</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>Notes</h3>
+  <p>{{ laptop.notes or "-" }}</p>
+</div>
+
+<form method="post" action="/delete/{{ laptop.id }}"
+      onsubmit="return confirm('Delete this laptop and all its photos? This cannot be undone.');">
+  <button type="submit" class="btn danger">Delete this record</button>
+</form>
+{% endblock %}
